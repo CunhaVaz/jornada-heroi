@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Jornada do Herói — Campbell, Spinoza, Budismo & Advaita</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A0;
+    --ink: #1A1814;
+    --ink-mid: #3D3A32;
+    --ink-soft: #6B6760;
+    --parchment: #F7F4EE;
+    --parchment-dark: #EDE8DF;
+    --border: rgba(201,168,76,0.25);
+    --sp: #8B2E2E;
+    --bu: #1A4F7A;
+    --ad: #1A6B4A;
+    --neutral: #6B6760;
+    --radius: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 2rem;
+    height: 52px;
+    border-bottom: 1px solid var(--gold);
+  }
+  nav a {
+    color: var(--gold-light); font-size: 12px; letter-spacing: .08em;
+    text-decoration: none; opacity: .7; transition: opacity .2s; white-space: nowrap;
+  }
+  nav a:hover { opacity: 1; }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--gold); opacity: 1 !important;
+    margin-right: auto; letter-spacing: .04em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    border-bottom: 1px solid var(--gold);
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: .14em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: var(--parchment); font-weight: 400;
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    color: var(--ink-soft); font-size: 14px; max-width: 540px; margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .hero-traditions {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .trad-pill {
+    font-size: 11px; padding: 4px 14px; border-radius: 20px;
+    letter-spacing: .06em; border: 1px solid;
+  }
+  .trad-pill.sp { border-color: var(--sp); color: #d47a7a; }
+  .trad-pill.bu { border-color: var(--bu); color: #7aabcf; }
+  .trad-pill.ad { border-color: var(--ad); color: #7ac4a1; }
+  .trad-pill.ca { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 900px; margin: 0 auto;
+    padding: 4rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-eyebrow {
+    font-size: 10px; letter-spacing: .14em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: .6rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 400; color: var(--ink); margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  .section-intro {
+    color: var(--ink-mid); font-size: 14px; max-width: 680px;
+    line-height: 1.75; margin-bottom: 2rem;
+  }
+  .latin-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--ink-soft); border-left: 2px solid var(--gold);
+    padding: .6rem 1.2rem; margin: 1.5rem 0;
+  }
+  .latin-quote cite { display: block; font-size: 11px; font-style: normal; margin-top: 4px; letter-spacing: .04em; }
+
+  /* ── STEP BUTTONS ── */
+  .step-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .step-btn {
+    cursor: pointer; background: var(--parchment-dark);
+    border: 0.5px solid rgba(0,0,0,.15); border-radius: var(--radius);
+    padding: 6px 13px; font-size: 12px; color: var(--ink-soft);
+    transition: all .2s; font-family: 'Inter', sans-serif;
+  }
+  .step-btn.active {
+    background: var(--ink); color: var(--gold);
+    border-color: var(--gold);
+  }
+  .step-btn:hover { border-color: var(--ink-soft); color: var(--ink); }
+
+  /* ── CARDS ── */
+  .card {
+    background: white; border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+    transition: border-color .4s;
+  }
+  .card-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--ink-soft); margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 2px;
+  }
+  .card-latin {
+    font-size: 11px; font-style: italic; color: var(--ink-soft); margin-bottom: 8px;
+  }
+  .card-body {
+    font-size: 12.5px; color: var(--ink-mid); line-height: 1.5;
+  }
+  .pot-bar {
+    height: 4px; border-radius: 2px; background: var(--parchment-dark);
+    margin-top: 8px; overflow: hidden;
+  }
+  .pot-fill {
+    height: 100%; border-radius: 2px;
+    transition: width .6s ease, background .6s ease;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  @media (max-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── CONVERGÊNCIA / TENSÃO ── */
+  .conv-card {
+    background: white; border-radius: var(--radius);
+    padding: 11px 14px; margin-top: 8px;
+    border-left: 3px solid var(--gold);
+  }
+  .conv-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--gold); margin-bottom: 3px;
+  }
+  .tens-card {
+    background: white; border-radius: var(--radius);
+    padding: 11px 14px; margin-top: 8px;
+    border-left: 3px solid #BA7517;
+  }
+  .tens-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+    color: #BA7517; margin-bottom: 3px;
+  }
+  .badge {
+    display: inline-block; font-size: 11px;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;
+    transition: background .4s, color .4s;
+  }
+
+  /* ── TRADITION CARDS ── */
+  .tcard {
+    border-radius: var(--radius); padding: 12px 14px;
+    border-top: 3px solid transparent; background: white;
+    transition: border-color .4s;
+  }
+  .tcard-name {
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: .08em; margin-bottom: 3px; font-weight: 500;
+  }
+  .tcard-concept {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 1px;
+  }
+  .tcard-sanskrit {
+    font-size: 10.5px; font-style: italic; color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .tcard-body { font-size: 12px; color: var(--ink-mid); line-height: 1.45; }
+
+  /* ── SVG CURVES ── */
+  svg { display: block; width: 100%; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: var(--ink-soft);
+    text-align: center; padding: 2rem;
+    font-size: 12px; letter-spacing: .04em;
+    border-top: 1px solid var(--gold);
+  }
+  footer span { color: var(--gold); }
+
+  /* ── CONCEPT GLOSSARY ── */
+  .glossary {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 10px; margin-top: 1.5rem;
+  }
+  .gterm {
+    background: white; border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px;
+  }
+  .gterm-word {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 2px;
+  }
+  .gterm-orig { font-size: 10px; font-style: italic; color: var(--ink-soft); margin-bottom: 5px; }
+  .gterm-def { font-size: 12px; color: var(--ink-mid); line-height: 1.45; }
+
+  /* ── UNIFIED DIAGRAM ── */
+  .unified-row {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 16px;
+    margin-top: 12px; align-items: start;
+  }
+  @media (max-width: 640px) { .unified-row { grid-template-columns: 1fr; } }
+  .unified-info { display: flex; flex-direction: column; gap: 8px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">A Jornada do Herói</span>
+  <a href="#campbell">Campbell</a>
+  <a href="#spinoza">Spinoza</a>
+  <a href="#beatitude">Beatitude</a>
+  <a href="#tradicoes">Tradições</a>
+  <a href="#glossario">Glossário</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Filosofia · Mitologia · Contemplação</div>
+  <h1>A Jornada do <em>Herói</em><br>e a Transformação Interior</h1>
+  <p class="hero-sub">Da estrutura narrativa de Campbell à física interior de Spinoza — e às tradições contemplativas do Budismo e do Advaita Vedanta.</p>
+  <div class="hero-traditions">
+    <span class="trad-pill ca">Joseph Campbell</span>
+    <span class="trad-pill sp">Baruch Spinoza</span>
+    <span class="trad-pill bu">Budismo</span>
+    <span class="trad-pill ad">Advaita Vedanta</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECÇÃO 1 — A JORNADA DO HERÓI
+═══════════════════════════════════════════ -->
+<section id="campbell">
+  <div class="section-eyebrow">Secção 1 — Joseph Campbell</div>
+  <h2 class="section-title">A Jornada do Herói</h2>
+  <p class="section-intro">Campbell identificou uma estrutura narrativa comum em mitos de todas as culturas — o monomito. A curva não é um ciclo fechado: o herói regressa a um nível superior ao do ponto de partida, com uma sabedoria que não possuía antes.</p>
+
+  <svg viewBox="0 0 680 272" role="img">
+    <title>Curva da Jornada do Herói</title>
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <path d="M55 140 C105 140,138 165,172 185 C208 206,222 216,260 220 C298 224,330 224,365 212 C400 200,425 178,468 152 C500 132,532 106,580 76 C604 62,622 50,648 38"
+          fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="636" y1="41" x2="656" y2="32" stroke="#C9A84C" stroke-width="3" marker-end="url(#arr1)" opacity="0.7"/>
+    <line x1="48" y1="140" x2="654" y2="140" stroke="#1A1814" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.15"/>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" opacity="0.35" x="660" y="144">nível inicial</text>
+    <!-- Seta diferença nível -->
+    <line x1="648" y1="130" x2="648" y2="50" stroke="#1A6B4A" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.5" marker-end="url(#arr1)"/>
+    <!-- Pontos -->
+    <circle cx="55"  cy="140" r="7" fill="#1A6B4A"/>
+    <circle cx="172" cy="185" r="6" fill="#BA7517"/>
+    <circle cx="215" cy="208" r="5" fill="#6B6760"/>
+    <circle cx="260" cy="220" r="9" fill="#8B2E2E"/>
+    <circle cx="468" cy="152" r="6" fill="#1A4F7A"/>
+    <circle cx="648" cy="38"  r="9" fill="#1A6B4A"/>
+    <!-- Labels acima da curva -->
+    <text font-family="Inter,sans-serif" font-size="11" fill="#1A1814" text-anchor="middle" x="55"  y="116">Comodidade</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" text-anchor="middle" x="55"  y="129">Zona segura</text>
+    <text font-family="Inter,sans-serif" font-size="11" fill="#1A1814" text-anchor="middle" x="172" y="162">Crise</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" text-anchor="middle" x="172" y="175">Chamada</text>
+    <!-- Caixa Negação — abaixo à esquerda -->
+    <rect x="12" y="200" width="138" height="54" rx="6" fill="white" stroke="rgba(201,168,76,.3)" stroke-width="0.5"/>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" x="81" y="219" text-anchor="middle">Negação</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" x="81" y="233" text-anchor="middle">Sentes-te perdido</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" x="81" y="247" text-anchor="middle">Buscas mentores</text>
+    <line x1="150" y1="228" x2="212" y2="214" stroke="#6B6760" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.45"/>
+    <!-- Noite Escura — label ABAIXO do ponto, completamente visível -->
+    <text font-family="Inter,sans-serif" font-size="11" fill="#8B2E2E" text-anchor="middle" x="260" y="242" font-weight="500">Noite escura</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#8B2E2E" text-anchor="middle" x="260" y="256" opacity="0.8">da alma</text>
+    <!-- Batalha -->
+    <text font-family="Inter,sans-serif" font-size="11" fill="#1A1814" text-anchor="middle" x="468" y="128">Batalha</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" text-anchor="middle" x="468" y="141">Prova decisiva</text>
+    <!-- Nova Versão -->
+    <text font-family="Inter,sans-serif" font-size="11" fill="#1A6B4A" text-anchor="middle" x="648" y="16" font-weight="500">Nova versão</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" text-anchor="middle" x="648" y="28">Transformação</text>
+  </svg>
+
+  <div style="margin-top:1.5rem;">
+    <div class="section-eyebrow" style="margin-bottom:.8rem;">Mapas mentais e padrões de adesão à realidade</div>
+    <p class="section-intro" style="margin-bottom:1rem;">Cada etapa da jornada corresponde a uma perturbação — e eventual substituição — do mapa mental que a pessoa usa para interpretar o mundo.</p>
+
+    <div class="step-row" id="btns-camp"></div>
+
+    <div id="camp-main-card" class="card" style="border-left:4px solid #C9A84C; transition:border-color .4s;">
+      <div class="card-label" id="camp-label">—</div>
+      <div class="card-title" id="camp-title">—</div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="card" style="background:var(--parchment);">
+          <div class="card-label">Mapa mental</div>
+          <div class="card-body" id="camp-mapa">—</div>
+        </div>
+        <div class="card" style="background:var(--parchment);">
+          <div class="card-label">Estado cognitivo / emocional</div>
+          <div class="card-body" id="camp-cogn">—</div>
+        </div>
+      </div>
+      <div class="card" style="background:var(--parchment); margin-top:8px;">
+        <div class="card-label">Framework paralela</div>
+        <div class="card-body" id="camp-frame">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECÇÃO 2 — SPINOZA + CAMPBELL
+═══════════════════════════════════════════ -->
+<section id="spinoza">
+  <div class="section-eyebrow">Secção 2 — Baruch Spinoza</div>
+  <h2 class="section-title">Conatus, Tristeza e Alegria</h2>
+  <p class="section-intro">Spinoza explica o <em>mecanismo energético</em> da jornada. O conatus é a tendência interna de cada ser para perseverar na existência e aumentar a sua potência de agir. A curva de Campbell descreve a forma da jornada; Spinoza descreve a sua física interior.</p>
+
+  <div class="grid-3" style="margin-bottom:1.5rem;">
+    <div class="gterm">
+      <div class="gterm-word">Conatus</div>
+      <div class="gterm-orig">Lat. "esforço, tendência"</div>
+      <div class="gterm-def">A força ontológica que nos move a perseverar e expandir. Não desaparece na Noite Escura — é ele que força a travessia.</div>
+    </div>
+    <div class="gterm">
+      <div class="gterm-word">Tristitia</div>
+      <div class="gterm-orig">Lat. "tristeza" — diminuição da potência</div>
+      <div class="gterm-def">Qualquer afecto que diminui a nossa potência de agir. Não é apenas tristeza emocional — é o estado de contracção e perda de capacidade.</div>
+    </div>
+    <div class="gterm">
+      <div class="gterm-word">Laetitia</div>
+      <div class="gterm-orig">Lat. "alegria" — aumento da potência</div>
+      <div class="gterm-def">Qualquer afecto que aumenta a nossa potência de agir. A Nova Versão não é felicidade sentimental — é expansão real da capacidade de compreender e agir.</div>
+    </div>
+  </div>
+
+  <svg viewBox="0 0 680 190" role="img">
+    <title>Jornada do Herói com potência de agir espinosana</title>
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <path d="M55 128 C105 128,138 152,172 172 C208 192,222 162,260 174 C298 186,330 186,365 174 C400 162,425 140,468 114 C500 94,532 68,580 38 C604 24,622 12,648 4"
+          fill="none" stroke="#C9A84C" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="636" y1="6" x2="656" y2="0" stroke="#C9A84C" stroke-width="2.5" marker-end="url(#arr2)" opacity="0.6"/>
+    <line x1="48" y1="128" x2="654" y2="128" stroke="#1A1814" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.12"/>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#8B2E2E" x="55" y="96" text-anchor="middle" opacity="0.7">Tristeza</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#1A6B4A" x="648" y="26" text-anchor="middle" opacity="0.7">Alegria</text>
+    <circle id="dot-sp" cx="55" cy="128" r="9" fill="#1A6B4A"/>
+  </svg>
+
+  <div class="step-row" id="btns-sp" style="margin-top:10px;"></div>
+
+  <div id="sp-main" class="card" style="margin-top:10px; border-left:4px solid #C9A84C; transition:border-color .4s;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>
+        <div class="card-title" id="sp-title">—</div>
+        <div class="card-latin" id="sp-lat">—</div>
+        <span class="badge" id="sp-badge">—</span>
+      </div>
+      <div style="min-width:140px;">
+        <div class="card-label">Potência de agir</div>
+        <div style="font-size:13px;font-weight:500;color:var(--ink);" id="sp-pot">—</div>
+        <div class="pot-bar"><div class="pot-fill" id="sp-potfill"></div></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Afecto espinosano</div>
+        <div class="card-body" id="sp-afecto">—</div>
+      </div>
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Conatus — o que acontece</div>
+        <div class="card-body" id="sp-conatus">—</div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:8px;">
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Mapa mental</div>
+        <div class="card-body" id="sp-mapa">—</div>
+      </div>
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Passagem-chave</div>
+        <div class="card-body" id="sp-pass">—</div>
+      </div>
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Jornada do Herói</div>
+        <div class="card-body" id="sp-camp">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECÇÃO 3 — BEATITUDE
+═══════════════════════════════════════════ -->
+<section id="beatitude">
+  <div class="section-eyebrow">Secção 3 — Caminho para a Beatitude</div>
+  <h2 class="section-title">Do Autoconhecimento à Beatitudo</h2>
+  <p class="section-intro">A beatitude não é um estado de chegada — é o próprio processo de compreender as causas das coisas, incluindo de si próprio. O autoconhecimento, quando genuíno, já é a beatitude a acontecer.</p>
+
+  <div class="latin-quote">
+    Beatitudo non est virtutis praemium sed ipsa virtus.
+    <cite>— Spinoza, Ética, Parte V, Proposição 42</cite>
+  </div>
+
+  <svg viewBox="0 0 680 168" role="img">
+    <title>Caminho da servidão à beatitude</title>
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="44"  y="60" width="160" height="96" rx="6" fill="#8B2E2E" opacity="0.06"/>
+    <rect x="212" y="30" width="200" height="126" rx="6" fill="#BA7517" opacity="0.06"/>
+    <rect x="424" y="6"  width="240" height="150" rx="6" fill="#1A6B4A" opacity="0.07"/>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#8B2E2E" opacity="0.6" x="124" y="160" text-anchor="middle">Servidão</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#BA7517" opacity="0.6" x="312" y="160" text-anchor="middle">Transição</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#1A6B4A" opacity="0.6" x="544" y="160" text-anchor="middle">Liberdade / Beatitude</text>
+    <path d="M55 148 C100 148,118 138,162 124 C210 108,242 92,295 74 C348 56,388 40,436 26 C480 14,520 8,580 4 C606 2,628 2,650 2"
+          fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+    <line x1="638" y1="3" x2="658" y2="1" stroke="#C9A84C" stroke-width="2.5" marker-end="url(#arr3)" opacity="0.65"/>
+    <circle cx="55"  cy="148" r="4" fill="#1A1814" opacity="0.2"/>
+    <circle cx="162" cy="124" r="4" fill="#1A1814" opacity="0.2"/>
+    <circle cx="295" cy="74"  r="4" fill="#1A1814" opacity="0.2"/>
+    <circle cx="436" cy="26"  r="4" fill="#1A1814" opacity="0.2"/>
+    <circle cx="575" cy="5"   r="4" fill="#1A1814" opacity="0.2"/>
+    <circle cx="650" cy="2"   r="4" fill="#1A1814" opacity="0.2"/>
+    <circle id="dot-beat" cx="55" cy="148" r="9" fill="#8B2E2E"/>
+  </svg>
+
+  <div class="step-row" id="btns-beat" style="margin-top:10px;"></div>
+
+  <div id="beat-main" class="card" style="margin-top:10px; border-left:4px solid #C9A84C; transition:border-color .4s;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>
+        <div class="card-title" id="beat-title">—</div>
+        <div class="card-latin" id="beat-lat">—</div>
+        <span class="badge" id="beat-badge">—</span>
+      </div>
+      <div style="min-width:140px;">
+        <div class="card-label">Potência de agir</div>
+        <div style="font-size:13px;font-weight:500;color:var(--ink);" id="beat-pot">—</div>
+        <div class="pot-bar"><div class="pot-fill" id="beat-potfill"></div></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Afecto dominante</div>
+        <div class="card-body" id="beat-afecto">—</div>
+      </div>
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Conhecimento de si</div>
+        <div class="card-body" id="beat-conhec">—</div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:8px;">
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Grau de conhecimento (Ética)</div>
+        <div class="card-body" id="beat-grau">—</div>
+      </div>
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Jornada do Herói</div>
+        <div class="card-body" id="beat-camp">—</div>
+      </div>
+      <div class="card" style="background:var(--parchment);">
+        <div class="card-label">Prática contemplativa</div>
+        <div class="card-body" id="beat-cont">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECÇÃO 4 — TRÊS TRADIÇÕES
+═══════════════════════════════════════════ -->
+<section id="tradicoes">
+  <div class="section-eyebrow">Secção 4 — Convergências e Divergências</div>
+  <h2 class="section-title">Spinoza, Budismo e Advaita Vedanta</h2>
+  <p class="section-intro">Três sistemas descrevem o mesmo movimento estrutural com vocabulários diferentes. O diagnóstico é quase idêntico — o sofrimento tem origem numa forma de ignorância epistemológica. A ontologia do estado final é onde mais divergem.</p>
+
+  <svg viewBox="0 0 680 140" role="img">
+    <title>Três curvas convergentes — Spinoza, Budismo, Advaita</title>
+    <defs>
+      <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <path d="M55 116 C155 116,225 98,315 70 C395 46,475 24,645 6"  fill="none" stroke="#8B2E2E" stroke-width="2" stroke-dasharray="6 3" stroke-linecap="round" opacity="0.55"/>
+    <path d="M55 122 C155 122,225 104,315 76 C395 52,475 30,645 12" fill="none" stroke="#1A4F7A" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M55 128 C155 128,225 110,315 82 C395 58,475 36,645 18" fill="none" stroke="#1A6B4A" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <!-- legenda -->
+    <line x1="62" y1="14" x2="94" y2="14" stroke="#8B2E2E" stroke-width="2" stroke-dasharray="6 3" opacity="0.7"/>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" x="100" y="18">Spinoza</text>
+    <line x1="168" y1="14" x2="200" y2="14" stroke="#1A4F7A" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" x="206" y="18">Budismo</text>
+    <line x1="290" y1="14" x2="322" y2="14" stroke="#1A6B4A" stroke-width="2" opacity="0.7"/>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" x="328" y="18">Advaita Vedanta</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" opacity="0.35" x="55"  y="136" text-anchor="middle">Ilusão / Servidão</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" opacity="0.35" x="315" y="136" text-anchor="middle">Discriminação / Razão</text>
+    <text font-family="Inter,sans-serif" font-size="10" fill="#6B6760" opacity="0.35" x="580" y="136" text-anchor="middle">Realização / Beatitude</text>
+    <circle id="dot-trad" cx="55" cy="122" r="9" fill="#6B6760"/>
+  </svg>
+
+  <div class="step-row" id="btns-trad" style="margin-top:10px;"></div>
+
+  <div class="grid-3" id="trad-grid" style="margin-top:10px;">
+    <div class="tcard" id="tc-sp">
+      <div class="tcard-name" style="color:var(--sp)">Spinoza</div>
+      <div class="tcard-concept" id="t-sp-concept">—</div>
+      <div class="tcard-sanskrit" id="t-sp-lat">—</div>
+      <div class="tcard-body" id="t-sp-desc">—</div>
+      <div class="pot-bar"><div class="pot-fill" id="t-sp-fill"></div></div>
+    </div>
+    <div class="tcard" id="tc-bu">
+      <div class="tcard-name" style="color:var(--bu)">Budismo</div>
+      <div class="tcard-concept" id="t-bu-concept">—</div>
+      <div class="tcard-sanskrit" id="t-bu-lat">—</div>
+      <div class="tcard-body" id="t-bu-desc">—</div>
+      <div class="pot-bar"><div class="pot-fill" id="t-bu-fill"></div></div>
+    </div>
+    <div class="tcard" id="tc-ad">
+      <div class="tcard-name" style="color:var(--ad)">Advaita Vedanta</div>
+      <div class="tcard-concept" id="t-ad-concept">—</div>
+      <div class="tcard-sanskrit" id="t-ad-lat">—</div>
+      <div class="tcard-body" id="t-ad-desc">—</div>
+      <div class="pot-bar"><div class="pot-fill" id="t-ad-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="conv-card" id="conv-card" style="margin-top:10px;">
+    <div class="conv-label">Convergência estrutural</div>
+    <div class="card-body" id="conv-val">—</div>
+  </div>
+  <div class="tens-card" id="tens-card">
+    <div class="tens-label">Tensão / divergência relevante</div>
+    <div class="card-body" id="tens-val">—</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECÇÃO 5 — GLOSSÁRIO
+═══════════════════════════════════════════ -->
+<section id="glossario">
+  <div class="section-eyebrow">Secção 5 — Referência</div>
+  <h2 class="section-title">Glossário de Conceitos-Chave</h2>
+  <p class="section-intro">Os termos técnicos centrais de cada tradição — com definição concisa e termo original.</p>
+  <div class="glossary">
+    <div class="gterm"><div class="gterm-word">Conatus</div><div class="gterm-orig">Lat. — Spinoza</div><div class="gterm-def">Tendência interna de cada ser para perseverar na existência e aumentar a sua potência de agir.</div></div>
+    <div class="gterm"><div class="gterm-word">Ideia Adequada</div><div class="gterm-orig">Idea adaequata — Spinoza</div><div class="gterm-def">Ideia que expressa a causa real de uma coisa. Quando a temos, somos activos; quando não, somos passivos.</div></div>
+    <div class="gterm"><div class="gterm-word">Beatitudo</div><div class="gterm-orig">Lat. — Spinoza, Ética V</div><div class="gterm-def">Não é o prémio do conhecimento — é o próprio conhecimento adequado em acto. A alegria activa na sua forma plena.</div></div>
+    <div class="gterm"><div class="gterm-word">Dukkha</div><div class="gterm-orig">Pāli — Budismo</div><div class="gterm-def">Insatisfação/sofrimento inerente à existência condicionada. A Primeira Nobre Verdade.</div></div>
+    <div class="gterm"><div class="gterm-word">Anattā</div><div class="gterm-orig">Pāli — Budismo</div><div class="gterm-def">Não-eu. Ausência de um self permanente e substancial. Uma das três marcas da existência.</div></div>
+    <div class="gterm"><div class="gterm-word">Śūnyatā</div><div class="gterm-orig">Sânscrito — Budismo Mahāyāna</div><div class="gterm-def">Vacuidade. Todas as coisas carecem de existência intrínseca e independente. Não é niilismo.</div></div>
+    <div class="gterm"><div class="gterm-word">Māyā</div><div class="gterm-orig">Sânscrito — Advaita</div><div class="gterm-def">A ilusão cósmica que faz aparecer o múltiplo onde só há Brahman. Não é que o mundo não exista — é que não é o que parece.</div></div>
+    <div class="gterm"><div class="gterm-word">Avidyā</div><div class="gterm-orig">Sânscrito — Advaita / Budismo</div><div class="gterm-def">Ignorância fundamental. Não é falta de informação — é não-reconhecimento da natureza real da mente e do real.</div></div>
+    <div class="gterm"><div class="gterm-word">Moksha</div><div class="gterm-orig">Sânscrito — Advaita</div><div class="gterm-def">Libertação. Reconhecimento directo de que Ātman = Brahman. O eu individual reconhece-se como o Absoluto.</div></div>
+    <div class="gterm"><div class="gterm-word">Tat tvam asi</div><div class="gterm-orig">Sânscrito — Chandogya Upanishad</div><div class="gterm-def">"Tu és isso." A grande sentença (mahāvākya) do Advaita: o eu individual é idêntico ao Absoluto.</div></div>
+    <div class="gterm"><div class="gterm-word">Monomito</div><div class="gterm-orig">Campbell, 1949</div><div class="gterm-def">Estrutura narrativa universal: Partida → Iniciação → Regresso. Encontrada em mitos de todas as culturas.</div></div>
+    <div class="gterm"><div class="gterm-word">Noite escura da alma</div><div class="gterm-orig">São João da Cruz, séc. XVI</div><div class="gterm-def">O ponto de colapso do mapa antigo. Máxima desorientação — e máxima abertura à transformação profunda.</div></div>
+  </div>
+</section>
+
+<footer>
+  Compilado a partir de Campbell · Spinoza · Budismo · Advaita Vedanta<br>
+  <span>MKTVAZ</span> · Covilhã, Portugal
+</footer>
+
+<script>
+// ── DADOS ──────────────────────────────────────────────
+
+const campSteps = [
+  { label:"Comodidade", color:"#1A6B4A",
+    title:"Comodidade — zona segura",
+    mapa:"Mapa estável e coerente. Alta previsibilidade. A pessoa age dentro de padrões conhecidos.",
+    cogn:"Segurança. Baixa tolerância à perturbação. Identidade fixa.",
+    frame:"Single-loop learning (Argyris). Assimilação sem mudança de esquema (Piaget)." },
+  { label:"Crise", color:"#BA7517",
+    title:"Crise — chamada à aventura",
+    mapa:"Evento não cabe no mapa actual. Dissonância cognitiva activada.",
+    cogn:"Ansiedade, confusão. Tentativa de reparar o mapa antigo.",
+    frame:"Chamada à aventura (Campbell). Desequilíbrio (Piaget). Gatilho da Teoria U (Scharmer)." },
+  { label:"Negação / Mentores", color:"#6B6760",
+    title:"Negação e busca de mentores",
+    mapa:"Resistência à substituição do mapa. Busca de validação externa.",
+    cogn:"Medo da perda de identidade. Os mentores mostram mapas alternativos.",
+    frame:"Resistência à mudança (Lewin). Ponte entre ordens de consciência (Kegan)." },
+  { label:"Noite escura", color:"#8B2E2E",
+    title:"Noite escura da alma",
+    mapa:"Colapso do mapa antigo. Dissolução das certezas fundamentais.",
+    cogn:"Desorientação profunda. Maior permeabilidade à mudança estrutural.",
+    frame:"Presencing (Teoria U). Double-loop learning (Argyris). São João da Cruz." },
+  { label:"Batalha", color:"#1A4F7A",
+    title:"Batalha — prova decisiva",
+    mapa:"Mapa provisório e novo a ser testado. Ainda não consolidado.",
+    cogn:"Tensão entre o velho e o novo padrão. Prova de resistência do novo mapa.",
+    frame:"Realising (Teoria U). Acomodação activa (Piaget). Confronto com a sombra (Jung)." },
+  { label:"Nova versão", color:"#1A6B4A",
+    title:"Nova versão — transformação",
+    mapa:"Novo mapa integrado. Filtros perceptivos estruturalmente diferentes.",
+    cogn:"Segurança interna. Alta tolerância à ambiguidade. Identidade expansiva.",
+    frame:"Nova ordem de consciência (Kegan). Double-loop consolidado. Regresso transformado." }
+];
+
+const spSteps = [
+  { label:"Comodidade", cx:55, cy:128, color:"#1A6B4A",
+    title:"Alegria estática (passiva)", lat:"Laetitia passiva — afecto recebido de fora",
+    badge:"Conatus satisfeito — não crescente", badgeBg:"#E1F5EE", badgeCol:"#085041",
+    pot:"Moderada — estável", potPct:45, potColor:"#1A6B4A",
+    afecto:"Alegria passiva. Perseveração no mesmo estado sem expansão real. A alegria vem de fora — hábito, rotina.",
+    conatus:"O conatus está satisfeito mas não crescente. Potência estabilizada, não aumentada.",
+    mapa:"Mapa coerente. Alta previsibilidade. A realidade confirma as crenças existentes.",
+    pass:"Afecto passivo: a alegria depende de circunstâncias externas — não é ainda alegria activa.",
+    camp:"Comodidade. O herói antes da chamada." },
+  { label:"Crise", cx:172, cy:172, color:"#BA7517",
+    title:"Tristitia — diminuição da potência", lat:"Tristitia — passio externa",
+    badge:"Conatus em conflito", badgeBg:"#FAEEDA", badgeCol:"#633806",
+    pot:"A diminuir", potPct:30, potColor:"#BA7517",
+    afecto:"Tristeza no sentido espinosano: evento externo diminui a potência de agir. Afecto passivo perturbador.",
+    conatus:"O conatus resiste. Tenta preservar o estado anterior. Conflito interno entre o antigo e o novo.",
+    mapa:"O mapa não absorve o evento. Dissonância entre mapa e território.",
+    pass:"Passagem da alegria passiva para a tristeza. Início do processo de desassimilação.",
+    camp:"Crise e Chamada. O herói sente o chamado mas resiste." },
+  { label:"Negação", cx:215, cy:162, color:"#6B6760",
+    title:"Tristitia com tentativa de recuperação", lat:"Metus — tristitia de futuro malo",
+    badge:"Conatus tenta reconstruir o antigo", badgeBg:"#F1EFE8", badgeCol:"#444441",
+    pot:"Baixa — em contracção", potPct:20, potColor:"#6B6760",
+    afecto:"Tristeza com tentativa de recuperação. Medo — afecto de tristeza antecipada relativamente ao futuro.",
+    conatus:"O conatus tenta reconstruir o estado anterior. Os mentores mostram que é possível mais.",
+    mapa:"O mapa resiste à substituição. Procura-se validação externa do mapa antigo.",
+    pass:"Encontro com ideias mais adequadas. Primeira abertura a novos modos de compreensão.",
+    camp:"Negação. Busca de mentores. O herói hesita." },
+  { label:"Noite escura", cx:260, cy:174, color:"#8B2E2E",
+    title:"Tristitia máxima — ponto de inflexão", lat:"Fluctuatio animi — dissolução dos afectos de referência",
+    badge:"Conatus no limite — mas não desaparece", badgeBg:"#FCEBEB", badgeCol:"#791F1F",
+    pot:"Mínima — mas o conatus permanece", potPct:8, potColor:"#8B2E2E",
+    afecto:"Tristitia máxima. Dissolução dos afectos de referência. Estado de passividade total.",
+    conatus:"O conatus atinge o ponto mais pressionado — mas não desaparece. É ele que força a viragem.",
+    mapa:"Colapso do mapa antigo. O território aparece sem filtro — experiência bruta e desorientante.",
+    pass:"Ponto de inflexão: da ignorância da causa (afecto passivo) para abertura à causa real.",
+    camp:"Noite escura da alma. Ventre da baleia. O ponto mais baixo da curva." },
+  { label:"Batalha", cx:468, cy:114, color:"#1A4F7A",
+    title:"Transição — alegria a emergir", lat:"Transitio a tristitia ad laetitiam",
+    badge:"Conatus activo — potência a crescer", badgeBg:"#E6F1FB", badgeCol:"#0C447C",
+    pot:"A aumentar activamente", potPct:62, potColor:"#1A4F7A",
+    afecto:"Transição: tristeza a receder, alegria a emergir. Afectos ainda mistos mas com direcção.",
+    conatus:"O conatus começa a agir a partir do novo mapa. Potência de agir em expansão activa.",
+    mapa:"Novo mapa provisório a ser testado contra a realidade. Acomodação activa.",
+    pass:"Início das ideias adequadas. A causa do que acontece começa a ser compreendida.",
+    camp:"Batalha vencida. O herói actua a partir do novo mapa. Regresso com o elixir." },
+  { label:"Nova versão", cx:648, cy:4, color:"#1A6B4A",
+    title:"Laetitia activa — alegria que nasce de dentro", lat:"Amor intellectualis — beatitudo incipiens",
+    badge:"Conatus coincide com a potência do real", badgeBg:"#E1F5EE", badgeCol:"#04342C",
+    pot:"Alta — alegria activa e livre", potPct:90, potColor:"#1A6B4A",
+    afecto:"Alegria activa — nasce da compreensão, não de circunstâncias externas. Estável e crescente.",
+    conatus:"O conatus actua com ideias adequadas. Potência de agir no máximo alcançado até aqui.",
+    mapa:"Novo mapa integrado. Compreende a causa dos afectos — age através deles, não é movido por eles.",
+    pass:"Amor intellectualis: a compreensão da necessidade das coisas como forma de liberdade.",
+    camp:"Nova versão. O herói regressa transformado — traz algo que beneficia a comunidade." }
+];
+
+const beatSteps = [
+  { label:"Servidão", cx:55, cy:148, color:"#8B2E2E",
+    title:"Servidão aos afectos passivos", lat:"Servitus — homo in potestate fortunae",
+    badge:"Conatus inconsciente de si próprio", badgeBg:"#FCEBEB", badgeCol:"#791F1F",
+    pot:"Baixa e instável", potPct:15, potColor:"#8B2E2E",
+    afecto:"Tristeza e alegria passivas — ditadas por causas externas. A pessoa é movida sem saber porquê.",
+    conhec:"Nulo. Ignora as causas dos seus afectos. Confunde a causa aparente com a causa real.",
+    grau:"1.º género: Imaginação. Ideias inadequadas formadas pela experiência sensível e pelo hábito.",
+    camp:"Comodidade ou Crise inicial. O herói antes da chamada.",
+    cont:"Piloto automático. Reacção sem observação. A mente identificada com o conteúdo dos pensamentos." },
+  { label:"Perturbação", cx:162, cy:124, color:"#BA7517",
+    title:"Reconhecimento da perturbação", lat:"Fluctuatio animi — oscilação da mente",
+    badge:"Conatus em conflito", badgeBg:"#FAEEDA", badgeCol:"#633806",
+    pot:"Instável — oscilante", potPct:28, potColor:"#BA7517",
+    afecto:"Oscilação entre tristeza e esperança. A pessoa sente que algo está errado mas não sabe o quê.",
+    conhec:"Início do questionamento. Percebe que os seus afectos têm causas — mas ainda as ignora.",
+    grau:"Fim do 1.º género. Primeiros sinais de ruptura com ideias inadequadas.",
+    camp:"Crise e Negação. O herói sente o chamado mas resiste. Busca de mentores.",
+    cont:"Primeiros momentos de observação. A pessoa nota que está a reagir. Distância mínima." },
+  { label:"Autoconhecimento", cx:295, cy:74, color:"#6B6760",
+    title:"Início do autoconhecimento real", lat:"Cognitio sui — intelligere affectus suos",
+    badge:"Conatus volta-se sobre si", badgeBg:"#F1EFE8", badgeCol:"#444441",
+    pot:"A crescer — nova direcção", potPct:45, potColor:"#6B6760",
+    afecto:"A compreensão de um afecto já começa a transformá-lo. Tristeza a ser compreendida.",
+    conhec:"A pessoa começa a identificar a causa real dos seus afectos. Separação entre o afecto e a sua causa.",
+    grau:"2.º género: Razão. Noções comuns. Ideias adequadas parciais mas crescentes.",
+    camp:"Noite escura a receder. O herói começa a integrar a experiência. Encontro com a sombra.",
+    cont:"Atenção sustentada aos próprios padrões. Observação sem julgamento. Início do desapego." },
+  { label:"Ideia adequada", cx:436, cy:26, color:"#1A4F7A",
+    title:"Ideias adequadas sobre si próprio", lat:"Idea adaequata — causa sui intelligere",
+    badge:"Conatus activo e consciente", badgeBg:"#E6F1FB", badgeCol:"#0C447C",
+    pot:"Alta — alegria activa a emergir", potPct:68, potColor:"#1A4F7A",
+    afecto:"Alegria activa. Nasce do interior — da compreensão — não de circunstâncias externas.",
+    conhec:"Compreende a necessidade dos seus afectos. Sabe por que sente o que sente. Liberdade real.",
+    grau:"3.º género: Intuição intelectual (Scientia intuitiva). Conhecimento da essência singular.",
+    camp:"Batalha vencida. O herói actua a partir do novo mapa. Regresso com o elixir.",
+    cont:"Presença estável. A mente observa os afectos sem ser arrastada. Equanimidade activa." },
+  { label:"Amor Dei", cx:575, cy:5, color:"#1A6B4A",
+    title:"Amor intellectualis Dei", lat:"Amor intellectualis Dei — pars mentis aeterna",
+    badge:"Conatus coincide com a potência do real", badgeBg:"#E1F5EE", badgeCol:"#085041",
+    pot:"Muito alta — alegria estável", potPct:82, potColor:"#1A6B4A",
+    afecto:"Amor intelectual: afecto de alegria acompanhado da ideia de Deus/Natureza como causa.",
+    conhec:"A mente compreende-se como parte da mente infinita. O eu singular coincide com o universal.",
+    grau:"3.º género pleno. A mente vê sub specie aeternitatis — sob o aspecto da eternidade.",
+    camp:"Nova versão. O herói regressa transformado — traz algo que beneficia a comunidade.",
+    cont:"Não-dualidade funcional. A separação entre observador e observado começa a dissolver-se." },
+  { label:"Beatitude", cx:650, cy:2, color:"#1A6B4A",
+    title:"Beatitudo", lat:"Beatitudo non est virtutis praemium sed ipsa virtus — Ética V, Prop. 42",
+    badge:"Conatus = potência total actualizada", badgeBg:"#E1F5EE", badgeCol:"#04342C",
+    pot:"Máxima alcançável — alegria sem causa externa", potPct:95, potColor:"#1A6B4A",
+    afecto:"Alegria pura e activa. Não é felicidade sentimental — é a potência de agir na sua máxima expressão.",
+    conhec:"A beatitude não é o prémio do conhecimento — é o próprio conhecimento na sua forma mais completa.",
+    grau:"Unidade dos três géneros. Imaginação, razão e intuição actuam de forma integrada e consciente.",
+    camp:"Além do regresso. O herói tornou-se mentor. A jornada é agora o caminho de outros.",
+    cont:"Samadhi, Satori, Theosis — diferentes nomes para o mesmo estado: consciência como tal, sem objecto." }
+];
+
+const tradSteps = [
+  { label:"Ponto de partida", cx:55, cy:122, color:"#6B6760",
+    sp:{concept:"Servidão",lat:"Servitus — ideae inadaequatae",desc:"A mente forma ideias inadequadas. É movida de fora sem saber porquê.",pct:12,color:"#8B2E2E"},
+    bu:{concept:"Dukkha + Avidyā",lat:"Sofrimento + Ignorância fundamental",desc:"Toda a existência condicionada é insatisfatória. A causa raiz é a ignorância da natureza real da mente.",pct:12,color:"#1A4F7A"},
+    ad:{concept:"Avidyā + Māyā",lat:"Ignorância + Ilusão de separação",desc:"O jīva ignora a sua identidade com Brahman. Toma o irreal (o eu separado) como real.",pct:12,color:"#1A6B4A"},
+    conv:"Os três sistemas partem da mesma premissa: o sofrimento/servidão tem origem numa forma de ignorância epistemológica. Não é pecado — é não-conhecimento.",
+    tens:"Spinoza é monista naturalista (Deus = Natureza). O Budismo Theravāda é não-teísta. O Advaita é monismo idealista. As ontologias são incompatíveis — mas o diagnóstico do problema humano é quase idêntico." },
+  { label:"Ilusão do eu", cx:160, cy:116, color:"#6B6760",
+    sp:{concept:"Eu como causa livre",lat:"Homo veluti imperium in imperio",desc:"O erro central: acreditar que somos a causa livre das nossas acções. Somos parte da Natureza, não excepção.",pct:22,color:"#8B2E2E"},
+    bu:{concept:"Anattā — não-eu",lat:"Ilusão de um eu permanente e unificado",desc:"O que chamamos 'eu' é um agregado impermanente (skandhas). O sofrimento nasce de agarrar a essa ilusão.",pct:22,color:"#1A4F7A"},
+    ad:{concept:"Jīva — o eu aparente",lat:"Adhyāsa — sobreposição do eu limitado",desc:"O jīva é uma sobreposição ilusória sobre Ātman/Brahman. Como confundir uma corda com uma serpente.",pct:22,color:"#1A6B4A"},
+    conv:"Os três identificam a ilusão de um eu separado, permanente e causalmente autónomo como o nó central do problema humano.",
+    tens:"O Advaita afirma que há um Eu verdadeiro (Ātman = Brahman). O Budismo nega qualquer forma de eu (śūnyatā). Spinoza não tem conceito de eu verdadeiro — há apenas modos da substância com maior ou menor potência." },
+  { label:"Observação / Razão", cx:315, cy:76, color:"#6B6760",
+    sp:{concept:"Notiones communes",lat:"2.º género de conhecimento — Razão",desc:"Compreensão das propriedades comuns. Início das ideias adequadas. A mente começa a ser causa activa.",pct:45,color:"#8B2E2E"},
+    bu:{concept:"Sati + Vipassanā",lat:"Atenção plena + Visão penetrante",desc:"Observação directa da impermanência, do sofrimento e do não-eu nos próprios processos mentais. Prática directa.",pct:45,color:"#1A4F7A"},
+    ad:{concept:"Viveka + Vichāra",lat:"Discriminação + Inquirição directa",desc:"Distinguir o real do irreal. Inquirição 'Quem sou eu?' (neti neti). Ramana Maharshi como exemplo central.",pct:45,color:"#1A6B4A"},
+    conv:"Nos três sistemas há um instrumento de transição: uma forma de atenção/razão que permite observar o mecanismo do sofrimento em vez de ser arrastado por ele.",
+    tens:"Spinoza privilegia a via racional-dedutiva. O Budismo privilegia a prática meditativa directa. O Advaita combina razão com inquirição — e sublinha que o intelecto também é um obstáculo final." },
+  { label:"Dissolução do ego", cx:436, cy:36, color:"#6B6760",
+    sp:{concept:"Superação dos afectos passivos",lat:"Affectus passivi — transitio ad activos",desc:"A compreensão da causa de um afecto transforma-o. O afecto não desaparece — muda de natureza: de passivo a activo.",pct:65,color:"#8B2E2E"},
+    bu:{concept:"Anātman experienciado",lat:"Suññatā — vacuidade directamente percepcionada",desc:"A impermanência e o não-eu deixam de ser conceitos e tornam-se experiência directa. Kensho/Satori no Zen.",pct:65,color:"#1A4F7A"},
+    ad:{concept:"Neti neti — negação radical",lat:"Na aham — não sou isto",desc:"Por negação sistemática de tudo o que se pode observar, o que resta é o Observador puro — Ātman.",pct:65,color:"#1A6B4A"},
+    conv:"Nos três sistemas este é o momento mais crítico: algo que se tomava como 'eu' revela-se não-eu. Não é uma ideia sobre isso — é uma mudança na estrutura da experiência. Campbell chama-lhe a Noite Escura.",
+    tens:"Para Spinoza a dissolução é racional e gradual. Para o Budismo Zen pode ser súbita (satori). Para o Advaita a realização pode ser instantânea mas requer longa preparação. O debate gradual vs. súbito é vivo dentro do próprio Budismo." },
+  { label:"Alegria / Nirvana / Moksha", cx:580, cy:12, color:"#1A6B4A",
+    sp:{concept:"Amor intellectualis Dei",lat:"Beatitudo — ipsa virtus",desc:"A mente compreende-se como parte da mente infinita. Alegria activa estável. A beatitude é o próprio conhecimento em acto.",pct:90,color:"#8B2E2E"},
+    bu:{concept:"Nirvāna / Bodhi",lat:"Extinção do tanhā — despertar",desc:"Extinção do desejo compulsivo e da ignorância. No Mahāyāna: o Bodhisattva permanece para libertar todos os seres.",pct:90,color:"#1A4F7A"},
+    ad:{concept:"Moksha — Tat tvam asi",lat:"'Tu és isso' — Chandogya Upanishad",desc:"Realização directa de que Ātman = Brahman. O eu individual reconhece-se como o Absoluto. Nunca houve dois.",pct:90,color:"#1A6B4A"},
+    conv:"Os três descrevem um estado onde a dicotomia sujeito/objecto, interior/exterior, eu/mundo perde a sua absolutidade. A potência de agir (Spinoza), a compaixão (Budismo) e o Sat-Chit-Ānanda (Advaita) são três nomes para a mesma expansão.",
+    tens:"Spinoza mantém o indivíduo como modo da substância — a beatitude não dissolve a singularidade. O Advaita dissolve o jīva em Brahman. O Budismo evita ambas as posições (anātman sem nihilismo). São posições ontológicas radicalmente distintas sobre o que 'sobra' após a realização." }
+];
+
+// ── FUNÇÕES GENÉRICAS ──────────────────────────────────
+
+function makeButtons(steps, containerId, activeFn) {
+  const c = document.getElementById(containerId);
+  steps.forEach((s,i) => {
+    const b = document.createElement('button');
+    b.className = 'step-btn';
+    b.textContent = s.label;
+    b.onclick = () => activeFn(i);
+    c.appendChild(b);
+  });
+}
+
+function setActive(containerId, i) {
+  document.querySelectorAll('#'+containerId+' .step-btn')
+    .forEach((b,j) => b.classList.toggle('active', j===i));
+}
+
+// ── CAMPBELL ───────────────────────────────────────────
+
+function activateCamp(i) {
+  const s = campSteps[i];
+  document.getElementById('camp-label').textContent = 'Etapa ' + (i+1) + ' — Campbell';
+  document.getElementById('camp-title').textContent = s.title;
+  document.getElementById('camp-mapa').textContent  = s.mapa;
+  document.getElementById('camp-cogn').textContent  = s.cogn;
+  document.getElementById('camp-frame').textContent = s.frame;
+  document.getElementById('camp-main-card').style.borderLeftColor = s.color;
+  setActive('btns-camp', i);
+}
+makeButtons(campSteps, 'btns-camp', activateCamp);
+activateCamp(0);
+
+// ── SPINOZA ────────────────────────────────────────────
+
+function activateSp(i) {
+  const s = spSteps[i];
+  document.getElementById('dot-sp').setAttribute('cx', s.cx);
+  document.getElementById('dot-sp').setAttribute('cy', s.cy);
+  document.getElementById('dot-sp').setAttribute('fill', s.color);
+  document.getElementById('sp-title').textContent   = s.title;
+  document.getElementById('sp-lat').textContent     = s.lat;
+  document.getElementById('sp-badge').textContent   = s.badge;
+  document.getElementById('sp-badge').style.background = s.badgeBg;
+  document.getElementById('sp-badge').style.color   = s.badgeCol;
+  document.getElementById('sp-pot').textContent     = s.pot;
+  document.getElementById('sp-potfill').style.width    = s.potPct + '%';
+  document.getElementById('sp-potfill').style.background = s.potColor;
+  document.getElementById('sp-afecto').textContent  = s.afecto;
+  document.getElementById('sp-conatus').textContent = s.conatus;
+  document.getElementById('sp-mapa').textContent    = s.mapa;
+  document.getElementById('sp-pass').textContent    = s.pass;
+  document.getElementById('sp-camp').textContent    = s.camp;
+  document.getElementById('sp-main').style.borderLeftColor = s.color;
+  setActive('btns-sp', i);
+}
+makeButtons(spSteps, 'btns-sp', activateSp);
+activateSp(0);
+
+// ── BEATITUDE ──────────────────────────────────────────
+
+function activateBeat(i) {
+  const s = beatSteps[i];
+  document.getElementById('dot-beat').setAttribute('cx', s.cx);
+  document.getElementById('dot-beat').setAttribute('cy', s.cy);
+  document.getElementById('dot-beat').setAttribute('fill', s.color);
+  document.getElementById('beat-title').textContent  = s.title;
+  document.getElementById('beat-lat').textContent    = s.lat;
+  document.getElementById('beat-badge').textContent  = s.badge;
+  document.getElementById('beat-badge').style.background = s.badgeBg;
+  document.getElementById('beat-badge').style.color  = s.badgeCol;
+  document.getElementById('beat-pot').textContent    = s.pot;
+  document.getElementById('beat-potfill').style.width    = s.potPct + '%';
+  document.getElementById('beat-potfill').style.background = s.potColor;
+  document.getElementById('beat-afecto').textContent = s.afecto;
+  document.getElementById('beat-conhec').textContent = s.conhec;
+  document.getElementById('beat-grau').textContent   = s.grau;
+  document.getElementById('beat-camp').textContent   = s.camp;
+  document.getElementById('beat-cont').textContent   = s.cont;
+  document.getElementById('beat-main').style.borderLeftColor = s.color;
+  setActive('btns-beat', i);
+}
+makeButtons(beatSteps, 'btns-beat', activateBeat);
+activateBeat(0);
+
+// ── TRADIÇÕES ──────────────────────────────────────────
+
+function activateTrad(i) {
+  const s = tradSteps[i];
+  document.getElementById('dot-trad').setAttribute('cx', s.cx);
+  document.getElementById('dot-trad').setAttribute('cy', s.cy);
+  document.getElementById('dot-trad').setAttribute('fill', s.color);
+
+  ['sp','bu','ad'].forEach(k => {
+    const d = s[k];
+    document.getElementById('t-'+k+'-concept').textContent = d.concept;
+    document.getElementById('t-'+k+'-lat').textContent     = d.lat;
+    document.getElementById('t-'+k+'-desc').textContent    = d.desc;
+    document.getElementById('t-'+k+'-fill').style.width       = d.pct + '%';
+    document.getElementById('t-'+k+'-fill').style.background  = d.color;
+  });
+  document.getElementById('tc-sp').style.borderTopColor = s.sp.color;
+  document.getElementById('tc-bu').style.borderTopColor = s.bu.color;
+  document.getElementById('tc-ad').style.borderTopColor = s.ad.color;
+  document.getElementById('conv-val').textContent = s.conv;
+  document.getElementById('tens-val').textContent = s.tens;
+  document.getElementById('conv-card').style.borderLeftColor = s.color;
+  setActive('btns-trad', i);
+}
+makeButtons(tradSteps, 'btns-trad', activateTrad);
+activateTrad(0);
+</script>
+</body>
+</html>
